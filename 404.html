@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>404 — /sec/log</title>
-<meta name="description" content="这个地址没有回应 — /sec/log，Cyph3r 的网络安全学习笔记。" />
+<meta name="description" content="页面不存在（HTTP 404）— /sec/log，Cyph3r 的网络安全学习笔记。" />
 <meta name="robots" content="noindex" />
 <!-- 内联 favicon：与首页一致，省掉一次 /favicon.ico 的 404 请求 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0b09'/%3E%3Cpath d='M11 24L16 8' stroke='%23f59e0b' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='19' y='17' width='6' height='7' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -12,25 +12,21 @@
 <meta name="theme-color" content="#f5efe2" id="themeColorMeta" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-<script>
-  // 提前应用主题，防止闪烁（与首页共用同一个 key，两边切换互相同步）
-  (function () {
-    try {
-      var t = localStorage.getItem('sec-log-theme');
-      if (t !== 'dark' && t !== 'light') {
-        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', t);
-      if (t === 'dark') {
-        var m = document.getElementById('themeColorMeta');
-        if (m) m.setAttribute('content', '#0c0b09');
-      }
-    } catch (e) {}
-  })();
-</script>
+<!-- 字体：只留真正用到的字重（与首页同一份精简请求）。
+     图标改为内联 SVG，不再加载 Font Awesome 的 CSS + webfont。 -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<!-- 公共样式：字体栈 / 主题变量 / 重置 / 导航 / 按钮 / 页脚 / 入场（.reveal）。
+     先于页面内联样式加载，页面样式才能正常覆盖它。 -->
 <style>
+/* ==== assets/base.css（内联版，便于单文件分发） ==== */
+/* ============================================================
+   /sec/log —— 公共样式（首页 index.html 与 404.html 共用）
+   只放两页共享的部分：字体栈 / 主题变量 / 重置 / 导航 / 按钮 /
+   页脚 / 入场（.reveal）与移动端、减弱动效的公共覆盖。
+   各页自己的排版（hero、404 主区块、finale…）仍在各自的 <style> 里，
+   本文件必须先于页面内联样式加载，页面样式可正常覆盖它。
+   ============================================================ */
+
 /* ============================================================
    FONT STACKS
    ============================================================ */
@@ -40,26 +36,39 @@
   --font-display: 'Fraunces', 'Instrument Serif', 'Noto Serif SC',
                   'Songti SC', 'SimSun', serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas,
+               /* 等宽栈里原本没有任何中文字体，中文只能掉到 monospace 兜底
+                  （Windows 上是宋体），和 JetBrains Mono 的英文完全不搭。
+                  这里按 macOS → Windows 顺序补上黑体；中文每个字恒为 1em 宽，
+                  放在等宽语境里依然对齐。 */
                'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
                'Noto Sans SC', monospace;
+  /* 衬线正文栈：中英文都用衬线（Noto Serif SC 自带一套 Source Serif 拉丁字形，
+     正好是"中英同族"的搭配），无需额外加载字体 —— 标题已经在用它了。
+     用于「导语」段落：.hero__lead / .method-intro */
   --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
 
+  /* 动效曲线：全站统一，新增的细节动画都从这里取 */
   --ease-out: cubic-bezier(0.22, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ============================================================
-   THEME TOKENS
+   THEME TOKENS —— 默认亮色
    ============================================================ */
 :root,
 :root[data-theme="light"] {
+  /* 打磨：声明原生配色方案，滚动条 / 表单控件 / 自动填充底色跟着走 */
   color-scheme: light;
   --bg: #f5efe2;
   --bg-elev: #fbf6ea;
   --bg-elev-2: #fffdf5;
   --fg: #1a1712;
   --fg-dim: #3d362b;
-  --muted: #7a7266;
+  /* 无障碍：原来的 #7a7266 在 --bg 上只有 4.14:1、--bg-elev 上 4.4:1，
+     低于 WCAG AA 对正文（含 10~13px 小字）要求的 4.5:1。
+     压暗到 #6b6457 后：--bg 5.11:1 · --bg-elev 5.43:1 · --card 5.75:1，
+     色相不变，视觉上仍然是「灰字」，不抢标题。 */
+  --muted: #6b6457;
   --accent: #c2410c;
   --accent-rgb: 194, 65, 12;
   --accent-2: #0e7490;
@@ -70,12 +79,10 @@
   --nav-bg-scrolled: rgba(245, 239, 226, 0.88);
   --nav-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
   --glow: rgba(194, 65, 12, 0.12);
+  /* 亚克力 / 毛玻璃面板：比 --card 更透，露出一点背后的网格纹理 */
   --glass-bg: rgba(255, 253, 245, 0.55);
   --glass-border: rgba(26, 23, 18, 0.14);
   --glass-highlight: rgba(255, 255, 255, 0.6);
-  /* 故障层：暖橙 + 青，和站内 accent / accent-2 同源 */
-  --glitch-a: rgba(194, 65, 12, 0.55);
-  --glitch-b: rgba(14, 116, 144, 0.45);
 }
 
 :root[data-theme="dark"] {
@@ -99,8 +106,6 @@
   --glass-bg: rgba(28, 26, 20, 0.45);
   --glass-border: rgba(240, 234, 214, 0.14);
   --glass-highlight: rgba(255, 255, 255, 0.07);
-  --glitch-a: rgba(245, 158, 11, 0.7);
-  --glitch-b: rgba(6, 182, 212, 0.6);
 }
 
 /* ============================================================
@@ -109,7 +114,19 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
+  /* 打磨：带 hash 深链进入时，原生锚点跳转也得给固定导航让出空间，
+     否则目标会被导航压住（JS 那套偏移只管点击，管不到浏览器原生跳转）。
+     手机端导航改为单行、高度更矮（见文件末尾 600px 断点），偏移跟着收小。 */
   scroll-padding-top: 88px;
+  /* 横屏溢出的总闸：首屏的网点底纹（.hero::before 的 inset:-40px -5vw）和
+     跑马灯都会向外探出。只靠 body 的 overflow-x:hidden 在手机端拦不住
+     —— html 才是真正的滚动容器，375px 下量到 scrollWidth 394px，
+     页面能整体向左滑出 19px。overflow-x:clip 不做滚动容器、不影响
+     position:fixed / 平滑滚动，刚好符合这里的需求。 */
+  overflow-x: clip;
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 64px; }
 }
 
 body {
@@ -123,6 +140,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   opacity: 0;
+  /* 只淡入，不做位移 —— body 上一旦有 transform（哪怕终值是 translateY(0)），
+     body 就会成为 position:fixed 后代的包含块，导航栏和顶部进度条会退化成
+     “相对 body 绝对定位”，往下滚动时跟着页面一起滚走。入场位移改到 main 上。 */
   animation: pageFadeIn 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 @keyframes pageFadeIn {
@@ -130,6 +150,7 @@ body {
   100% { opacity: 1; }
 }
 
+/* 入场位移放在 main 上：main 内部没有任何 position:fixed 元素，安全 */
 main {
   animation: contentRise 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
@@ -168,6 +189,9 @@ body.theme-anim *::after {
   border-radius: 2px;
 }
 
+/* ============================================================
+   打磨：跳转到主内容（键盘 / 读屏用户，避免每次 Tab 穿过整个导航）
+   ============================================================ */
 .skip-link {
   position: fixed;
   top: 8px; left: 8px;
@@ -205,22 +229,26 @@ body.theme-anim *::after {
 }
 
 /* ============================================================
-   NAV —— 与首页同源：亚克力玻璃 + 滚动后更"实" + 共享指示条
+   NAV
    ============================================================ */
 #nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   background: var(--nav-bg);
+  /* 亚克力：模糊之外叠加饱和度提升，透出的背景色会更鲜活一些，而不是灰蒙蒙一片 */
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--border);
+  /* 顶部一道极淡的高光，模拟玻璃面板的厚度感 */
   box-shadow: inset 0 1px 0 var(--glass-highlight);
   transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
+/* 打磨：滚动后只是更"实"一点，不直接切回纯色 —— 玻璃感要贯穿全程 */
 #nav.scrolled {
   background: var(--nav-bg-scrolled);
   box-shadow: var(--nav-shadow), inset 0 1px 0 var(--glass-highlight);
   border-bottom-color: var(--border-strong);
 }
+/* 打磨：不支持 backdrop-filter 的浏览器上，半透明导航会透出内容 —— 退回纯色 */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   #nav { background: var(--bg); }
   #nav.scrolled { background: var(--bg-elev); }
@@ -252,10 +280,11 @@ body.theme-anim *::after {
 }
 .nav__right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .nav__links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; position: relative; }
+/* 有共享指示条接管时，原来每个链接各自的下划线让位，避免两条线同时出现 */
 .nav__links.has-indicator .nav__link::after { display: none; }
 .nav__indicator {
   position: absolute;
-  left: 0; top: 0;            /* 实际位置由 JS 用 transform 写入（见 move） */
+  left: 0; top: 0;            /* 实际位置由 JS 用 transform 写入（见 moveIndicator） */
   height: 1px;
   width: 0;
   background: var(--accent);
@@ -280,11 +309,16 @@ body.theme-anim *::after {
   position: absolute; left: 0; right: 0; bottom: -2px;
   height: 1px; background: var(--accent);
   transform: scaleX(0);
-  transform-origin: right center;
+  transform-origin: right center;      /* 离开时向右收走 */
   transition: transform 0.45s var(--ease-out);
 }
 .nav__link:hover { color: var(--fg); }
-.nav__link:hover::after { transform: scaleX(1); transform-origin: left center; }
+.nav__link:hover::after,
+.nav__link[aria-current="location"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;       /* 进入时从左划入 */
+}
+.nav__link[aria-current="location"] { color: var(--fg); }
 .nav__icon {
   display: inline-flex; align-items: center; gap: 6px;
   font-family: var(--font-mono);
@@ -293,8 +327,10 @@ body.theme-anim *::after {
   transition: color 0.3s ease;
 }
 .nav__icon:hover { color: var(--accent); }
-.nav__icon i { font-size: 14px; }
+.nav__icon .icon { width: 14px; height: 14px; }
 
+/* theme toggle */
+/* theme toggle —— 单个圆形按钮，内嵌「对半圆」图标（明暗对比的经典符号） */
 .theme-toggle {
   flex-shrink: 0;
   width: 32px; height: 32px;
@@ -313,15 +349,20 @@ body.theme-anim *::after {
   border-radius: 50%;
   border: 1px solid currentColor;
   color: var(--fg-dim);
+  /* 左半实心、右半留白 —— 就是图二那个符号，纯 CSS 画，不用图标字体 */
   background: linear-gradient(90deg, currentColor 0 50%, transparent 50% 100%);
   transition: transform 0.8s var(--ease-spring), color 0.3s ease;
 }
 .theme-toggle:hover .theme-toggle__icon { color: var(--fg); }
+/* 切到暗色时把填充转到另一半 —— 半月相位翻转 */
 :root[data-theme="dark"] .theme-toggle__icon { transform: rotate(180deg); }
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
+/* 无法使用的控件就藏起来：主题切换完全依赖脚本，脚本没在跑时它只是个死按钮 */
+html:not(.js) .theme-toggle,
+html:not(.js) .to-top { display: none !important; }
+
+
+/* buttons & links */
 .button {
   position: relative;
   overflow: hidden;
@@ -348,6 +389,16 @@ body.theme-anim *::after {
   transform: translateY(-2px);
   box-shadow: 0 10px 24px -12px rgba(var(--accent-rgb), 0.7);
 }
+.button--ghost {
+  border-color: var(--border-strong);
+  color: var(--fg-dim);
+  --ripple-color: rgba(var(--accent-rgb), 0.22);
+}
+.button--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
 .button .ripple {
   position: absolute;
   border-radius: 50%;
@@ -359,8 +410,6 @@ body.theme-anim *::after {
 @keyframes rippleAnim {
   to { transform: scale(4); opacity: 0; }
 }
-.button span[aria-hidden] { display: inline-block; transition: transform 0.4s var(--ease-out); }
-.button:hover span[aria-hidden] { transform: translateX(4px); }
 
 .text-link {
   position: relative;
@@ -379,6 +428,262 @@ body.theme-anim *::after {
   border-color: var(--accent);
   transform: translateY(-1px);
 }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+  padding: 34px 0;
+}
+.footer__inner {
+  display: flex; flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.footer__cmd {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  min-height: 1.7em;
+}
+.footer__cmd .p { color: var(--accent); margin-right: 8px; }
+.footer__cmd .t { color: var(--fg); }
+#footer-cursor {
+  display: inline-block;
+  width: 1ch; height: 1em;
+  background: var(--accent-2);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+  transition: opacity 0.5s ease;
+  border-radius: 1px;
+}
+#footer-cursor.done { opacity: 0; animation: none; }
+
+.footer__copy {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.footer__copy strong { color: var(--fg); font-weight: 500; }
+.footer__links {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 22px;
+  margin-top: 2px;
+}
+.footer__links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.footer__links a:hover { color: var(--accent); transform: translateY(-1px); }
+
+/* 合规声明：比版权行再轻一档，但仍然满足 AA 对比度（--muted 已压暗到 5.1:1） */
+.footer__note {
+  max-width: 46em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.footer__links .icon { width: 12px; height: 12px; }
+
+
+/* ============================================================
+   REVEAL
+   初态挂在 html.js 下（见文末「渐进增强闸门」的说明）：
+   脚本没跑 / 报错 → 这些元素就是普通可见内容，不会留在 opacity:0。
+   ============================================================ */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
+              transform 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+html.js .reveal.visible { opacity: 1; transform: translateY(0); }
+html.js .reveal--1 { transition-delay: 0.08s; }
+html.js .reveal--2 { transition-delay: 0.16s; }
+html.js .reveal--3 { transition-delay: 0.24s; }
+
+/* ============================================================
+   ICON —— 内联 SVG（替代原先的 Font Awesome 图标字体）
+   <svg class="icon"><use href="#i-github"></use></svg>
+   fill:none + stroke:currentColor 让图标跟着文字颜色走，
+   尺寸用 1em 起步，具体大小由使用处的 .nav__icon svg / .footer__links svg 指定。
+   ============================================================ */
+.icon {
+  display: inline-block;
+  width: 1em; height: 1em;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   MOTION —— 公共入场 / 主题切换过渡
+   ============================================================ */
+
+/* 主题切换：从切换按钮处圆形扩散（View Transitions）。
+   不支持的浏览器自动退回 body.theme-anim 的 0.6s 全局渐变。 */
+html.vt-theme::view-transition-old(root),
+html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-theme::view-transition-old(root) { z-index: 1; }
+html.vt-theme::view-transition-new(root) { z-index: 2; }
+
+@keyframes blink {
+  0%, 50%   { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ============================================================
+   ⚠️ 渐进增强闸门 —— 本文件里所有「先藏后现」的初态都挂在 html.js 下。
+   head 里第一段脚本成功执行 → 加 .js；一旦页面出现未捕获错误 → 摘掉 .js，
+   所有内容立刻回到可见状态。所以：脚本被禁用 / 被拦截 / 中途抛错，
+   正文（含 .reveal 与各页自己的 .goal-item、「信息自由」）都不会停在 opacity:0。
+   无法使用的控件（主题开关 / 回到顶部 / 揭示按钮）则在 html:not(.js) 下隐藏。
+   ============================================================ */
+
+/* ============================================================
+   RESPONSIVE —— 公共部分（页面各自的断点另写在自己的 <style> 里）
+   ============================================================ */
+/* 手机端导航（375px 的关键场景）：
+   原来 .nav__inner / .nav__links 都是 flex-wrap:wrap，375px 下六个链接会折成
+   三行，固定导航块高撑到 100px+，直接把首屏内容压在下面。
+   这里改成单行：品牌 + 可横向滑动的链接条 + 主题开关，
+   导航高度锁在 44px 左右，内容不再被遮挡；链接条右缘渐隐提示「还能滑」。 */
+@media (max-width: 600px) {
+  .nav__inner {
+    flex-wrap: nowrap;
+    padding: 10px clamp(14px, 4vw, 20px);
+    gap: 10px;
+  }
+  .brand { font-size: 15px; }
+  .nav__right {
+    flex-wrap: nowrap;
+    flex: 1 1 auto;
+    min-width: 0;              /* 不写这行，flex 子项会被内容顶宽、滑不动 */
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .nav__links {
+    flex-wrap: nowrap;
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* 右缘渐隐：提示后面还有链接，同时不会把最后一个字切得生硬 */
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%);
+    padding-bottom: 3px;
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__link,
+  .nav__icon { flex: 0 0 auto; font-size: 11px; white-space: nowrap; }
+  /* GitHub 在手机上只留图标，文字让位给章节链接 */
+  .nav__icon__label { display: none; }
+  .nav__icon .icon { width: 16px; height: 16px; }
+  .theme-toggle { margin-left: 2px; }
+}
+/* 只负责「平板」区间：≤600px 的那套规则已经把它设成 11px，
+   如果这里仍写 max-width:768 且排在后面，会把手机端的字号又压回 10px。 */
+@media (min-width: 601px) and (max-width: 768px) {
+  .nav__link { font-size: 10px; }
+}
+@media (max-width: 480px) {
+  .nav__right { gap: 12px; }
+  .theme-toggle { width: 28px; height: 28px; }
+  .theme-toggle__icon { width: 13px; height: 13px; }
+  .button { padding: 12px 18px; font-size: 10px; }
+}
+
+/* 关掉动效：公共部分（各页自己的动画另在页面样式里逐个关） */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html { scroll-behavior: auto !important; }
+  body { animation: none !important; opacity: 1 !important; transform: none !important; }
+  main { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  #footer-cursor { display: none !important; }
+  #nav { animation: none !important; }
+}
+
+</style>
+<script>
+  // ① 渐进增强闸门：先标记"脚本活着"（base.css 里 .reveal 等初态挂在 html.js 下），
+  //    再应用主题。脚本被禁用 / 被拦截时，页面就是普通可见内容。
+  // ② 兜底：任何未捕获错误都会摘掉 .js，让内容立刻回到可见状态。
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    function fail() {
+      try {
+        d.classList.remove('js', 'motion-ready');
+        var m = document.querySelector('main');
+        if (m) { m.style.animation = 'none'; m.style.opacity = '1'; m.style.transform = 'none'; }
+        if (document.body) { document.body.style.animation = 'none'; document.body.style.opacity = '1'; }
+      } catch (e) {}
+    }
+    // 只把"藏起来的内容"放出来
+    function unhide() {
+      try { d.classList.remove('js', 'motion-ready'); } catch (e) {}
+    }
+    window.__seclogFail = fail;
+    window.addEventListener('error', fail);
+    window.addEventListener('unhandledrejection', fail);
+    // 看门狗：assets/common.js 若被拦截 / 404，入场初态就永远等不到 .visible
+    setTimeout(function () { if (!window.SecLog) unhide(); }, 2500);
+  })();
+  // 提前应用主题，防止闪烁（与首页共用同一个 key，两边切换互相同步）
+  (function () {
+    try {
+      var t = localStorage.getItem('sec-log-theme');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      if (t === 'dark') {
+        var m = document.getElementById('themeColorMeta');
+        if (m) m.setAttribute('content', '#0c0b09');
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+/* 404 专属：故障层配色（亮/暗各一套），其余公共变量见 assets/base.css */
+:root,
+:root[data-theme="light"] {
+  --glitch-a: rgba(194, 65, 12, 0.55);
+  --glitch-b: rgba(14, 116, 144, 0.45);
+}
+:root[data-theme="dark"] {
+  --glitch-a: rgba(245, 158, 11, 0.7);
+  --glitch-b: rgba(6, 182, 212, 0.6);
+}
+
 
 /* ============================================================
    404 —— 主区块
@@ -402,10 +707,6 @@ body.theme-anim *::after {
   color: var(--accent);
   margin-left: 2px;
   animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  0%, 50%   { opacity: 1; }
-  51%, 100% { opacity: 0; }
 }
 
 /* ---------- 故障 404 字标 ----------
@@ -817,113 +1118,26 @@ html.motion-ready .nf__trace:not(.visible) .nf__trace-foot {
 .px-canvas.ready { opacity: 1; }
 
 /* ============================================================
-   FOOTER
-   ============================================================ */
-footer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-elev);
-  padding: 34px 0;
-}
-.footer__inner {
-  display: flex; flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-.footer__cmd {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
-  display: flex; align-items: center; justify-content: center;
-  flex-wrap: wrap;
-  gap: 0;
-  min-height: 1.7em;
-}
-.footer__cmd .p { color: var(--accent); margin-right: 8px; }
-.footer__cmd .t { color: var(--fg); }
-#footer-cursor {
-  display: inline-block;
-  width: 1ch; height: 1em;
-  background: var(--accent-2);
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  animation: blink 1s steps(1) infinite;
-  transition: opacity 0.5s ease;
-  border-radius: 1px;
-}
-#footer-cursor.done { opacity: 0; animation: none; }
-
-.footer__copy {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.footer__copy strong { color: var(--fg); font-weight: 500; }
-.footer__links {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 22px;
-  margin-top: 2px;
-}
-.footer__links a {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  text-decoration: none;
-  display: inline-flex; align-items: center; gap: 7px;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-.footer__links a:hover { color: var(--accent); transform: translateY(-1px); }
-.footer__links i { font-size: 12px; }
-
-/* ============================================================
-   REVEAL
-   ============================================================ */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1),
-              transform 0.9s cubic-bezier(0.4,0,0.2,1);
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal--1 { transition-delay: 0.08s; }
-.reveal--2 { transition-delay: 0.16s; }
-.reveal--3 { transition-delay: 0.24s; }
-
-/* ============================================================
    RESPONSIVE
    ============================================================ */
+/* 公共部分（导航字号、主题开关尺寸、按钮内边距）已移入 assets/base.css，
+   这里只留 404 自己的断点。 */
 @media (max-width: 768px) {
   .nav__links { gap: 14px; }
-  .nav__link { font-size: 10px; }
 }
 @media (max-width: 480px) {
-  .nav__right { gap: 12px; }
   .nav__links { gap: 12px; }
-  .theme-toggle { width: 28px; height: 28px; }
-  .theme-toggle__icon { width: 13px; height: 13px; }
   .nf__actions { gap: 12px 18px; }
-  .button { padding: 12px 18px; font-size: 10px; }
   .nf__trace { padding: 16px 18px; }
 }
 
 /* 关掉动效：故障层完全静止 —— 只保留 text-shadow 那层极淡的色偏，
    不再有撕裂和抖动。这对光敏/晕动症用户是必要的，不是可选项。 */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-  html { scroll-behavior: auto !important; }
-  body { animation: none !important; opacity: 1 !important; }
-  main { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .reveal { opacity: 1 !important; transform: none !important; }
+  /* 通用部分（动画时长、body/main、.reveal、页脚光标）在 assets/base.css 里已关过，
+     这里只补 404 自己的：故障层与卡片浮起 */
   .nf__trace-list li, .nf__trace-foot { opacity: 1 !important; transform: none !important; }
-  #footer-cursor { display: none !important; }
-
-  #nav, .nf-card { animation: none !important; }
+  .nf-card { animation: none !important; }
 
   .glitch { animation: none !important; }
   .glitch::before,
@@ -931,15 +1145,24 @@ footer {
 }
 </style>
 
-<!-- 无 JS 兜底：.reveal 初始 opacity:0，脚本没跑整页会是空白 -->
+<!-- 无 JS 兜底：.reveal 的「未入场」初态已统一挂在 html.js 下（见 base.css），
+     脚本没跑时内容本来就是可见的；这里只关掉那条靠脚本才会消失的光标。 -->
 <noscript>
   <style>
-    .reveal { opacity: 1 !important; transform: none !important; }
     #footer-cursor { display: none !important; }
   </style>
 </noscript>
 </head>
 <body>
+
+<!-- ============================================================
+     图标 sprite：内联 SVG，替代 Font Awesome 图标字体（与首页同一份）。
+     路径取自 Feather（MIT）。用 <use href="#i-xxx"> 引用，见 .icon 样式。
+     ============================================================ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+</svg>
 
 <a class="skip-link" href="#main">跳到主内容</a>
 
@@ -958,7 +1181,8 @@ footer {
         <a href="/#goals" class="nav__link">目标</a>
         <a href="/#about" class="nav__link">关于</a>
         <a href="https://github.com/Cyph3rLab" target="_blank" rel="noopener" class="nav__icon">
-          <i class="fab fa-github"></i> GitHub
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+          <span class="nav__icon__label">GitHub</span>
         </a>
       </div>
 
@@ -975,7 +1199,7 @@ footer {
   <section class="notfound wrap" id="main">
     <p class="nf__eyebrow reveal">
       <span class="p">$</span>
-      <span>traceroute /this-page</span>
+      <span>curl -I /this-page</span>
       <span class="cursor" aria-hidden="true"></span>
     </p>
 
@@ -984,15 +1208,17 @@ footer {
       <div class="glitch" data-text="404">404</div>
     </div>
 
-    <p class="nf__code reveal reveal--1">HTTP · destination unreachable</p>
+    <p class="nf__code reveal reveal--1">HTTP · 404 Not Found</p>
 
     <h1 class="nf__title reveal reveal--1">
-      在协议与系统之间，<br /><em>这个地址没有回应。</em>
+      在协议与系统之间，<br /><em>这里没有这个页面。</em>
     </h1>
 
     <p class="nf__lead reveal reveal--2">
       你要找的页面不存在，或者已经被移动了。<br />
-      就像一次丢失的 ICMP 回显 —— <strong>请求已经发出，响应没有回来。</strong><br />
+      注意区别：<strong>服务器确实收到并回应了这次请求</strong> —— 404 是它返回的
+      HTTP 状态码，意思是「这个路径上没有东西」。<br />
+      这和丢包、超时不同（那些是 ICMP / TCP 层的事，客户端拿不到任何 HTTP 响应）。<br />
       检查一下地址拼写，或者从下面重新出发。
     </p>
 
@@ -1053,7 +1279,10 @@ footer {
 
     <!-- 终端回显：一句 404，落到协议层 -->
     <div class="nf__trace reveal reveal--3">
-      <p class="nf__trace-title">$ traceroute /this-page</p>
+      <!-- 目标用 RFC 5737 的文档地址（203.0.113.0/24），既不是真主机、也不冒用谁的域名；
+           命令行是 Unix/Linux 写法（跟标题的 $ 提示符一致）：traceroute + ping -c，
+           Windows 的对应命令是 tracert + ping -n，输出里的 "Request timed out." 属于 Windows。 -->
+      <p class="nf__trace-title">$ traceroute 203.0.113.10</p>
       <ul class="nf__trace-list">
         <li>
           <span class="hop">1</span>
@@ -1068,12 +1297,18 @@ footer {
         <li>
           <span class="hop">3</span>
           <span class="to">*</span>
-          <span class="tm bad">*&nbsp; *&nbsp; *&nbsp; Request timed out.</span>
+          <span class="tm bad">*&nbsp; *&nbsp; *</span>
         </li>
       </ul>
       <p class="nf__trace-foot">
-        <span class="p">$</span>ping /sec/log —
-        <span class="ok">64 bytes · icmp_seq=1 · ttl=64 · time=0.42 ms</span>
+        <span class="p">$</span>ping -c 1 203.0.113.10 —
+        <span class="ok">64 bytes from 203.0.113.10: icmp_seq=1 ttl=64 time=0.42 ms</span>
+        <span class="note">
+          命令名别混：Windows 上是 tracert（发 ICMP Echo），Linux / macOS 上是
+          traceroute（默认发 UDP 探测包）。两者都靠逐跳递减 TTL、收取 ICMP
+          Time Exceeded 来定位路径 —— 但它们只到「主机通不通」这一层，
+          和 404 这种「主机通了、但页面上没有」是两回事。
+        </span>
       </p>
     </div>
   </section>
@@ -1094,80 +1329,61 @@ footer {
 
     <div class="footer__links">
       <a href="mailto:cyph3r1ab@outlook.com">
-        <i class="fas fa-envelope"></i> cyph3r1ab@outlook.com
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> cyph3r1ab@outlook.com
       </a>
       <a href="https://github.com/Cyph3rLab" target="_blank" rel="noopener">
-        <i class="fab fa-github"></i> Cyph3rLab
-      </a>
-      <a href="https://note.cyph3r1ab.dpdns.org/" target="_blank" rel="noopener">
-        <i class="fas fa-blog"></i> 博客
-      </a>
-      <a href="https://alist.cyph3r1ab.dpdns.org/" target="_blank" rel="noopener">
-        <i class="fas fa-music"></i> 音乐
+        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> Cyph3rLab
       </a>
     </div>
   </div>
 </footer>
 
+<!-- 公共脚本：主题切换、导航（滚动态 / 指示条）、.reveal 入场、页脚打字、
+     按钮波纹、file:// 预览的路径改写。本页只剩下面这半段「像素揭示」特效。 -->
 <script>
+/* ==== assets/common.js（内联版，便于单文件分发） ==== */
+/* ============================================================
+   /sec/log —— 公共脚本（index.html 与 404.html 共用）
+   只放两页都在用的东西：主题切换、导航（滚动底色 / 指示条 / scroll-spy /
+   阅读进度 / 回到顶部）、入场揭示（.reveal）、页脚打字、按钮波纹、
+   file:// 本地预览的路径改写。
+   页面自己的逻辑（hero 聚光标题、加载态、像素揭示、计数器…）留在各自的内联脚本里。
+   用法：本文件作为外部脚本，在页面自己的内联脚本之前引入。
+   （注释里刻意不写尖括号形式的 script 标签：谁要是把这个文件内联进页面，
+     那串字符会让浏览器提前结束脚本块。）
+   ============================================================ */
 (function () {
   'use strict';
 
+  var root = document.documentElement;
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 脚本接手：之后 CSS 才会把 traceroute 的行置为"未打印"初态
-  if ('IntersectionObserver' in window) document.documentElement.classList.add('motion-ready');
+  /* 脚本确认接手：之后 CSS 才会把"未画 / 未入场"的元素置为初态（见 base.css）。
+     脚本没跑或中途抛错时这个类会被摘掉（见 index/404 的 head 兜底），
+     内容保持可见。 */
+  if ('IntersectionObserver' in window) root.classList.add('motion-ready');
 
   /* ==========================================================
-     NAV SCROLL EFFECT
+     BOOT GATE —— 加载遮罩（首页的 boot 层）上演期间，
+     把"进入视口才播"的动画推迟到遮罩淡出之后，否则它们在遮罩背后空放一遍。
      ========================================================== */
-  var nav = document.getElementById('nav');
-  function onScroll() {
-    if (!nav) return;
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* 导航共享指示条：纯 hover 响应（404 页没有可 scroll-spy 的章节） */
-  (function initNavIndicator() {
-    var wrap = document.querySelector('.nav__links');
-    if (!wrap) return;
-    var ind = document.createElement('span');
-    ind.className = 'nav__indicator';
-    ind.setAttribute('aria-hidden', 'true');
-    wrap.appendChild(ind);
-    wrap.classList.add('has-indicator');
-
-    function move(link) {
-      if (!link) { ind.classList.remove('visible'); return; }
-      // 隐藏状态下第一次出现：位置瞬移到目标、只淡入，别从左上角斜着滑过来
-      var fresh = !ind.classList.contains('visible');
-      if (fresh) ind.style.transition = 'opacity 0.25s ease';
-      // 窄屏换行时按链接自己的位置定（x + y），不再默认贴在容器底部
-      ind.style.transform = 'translate(' + link.offsetLeft + 'px,' +
-                            (link.offsetTop + link.offsetHeight + 1) + 'px)';
-      ind.style.width = link.offsetWidth + 'px';
-      ind.classList.add('visible');
-      if (fresh) { void ind.offsetWidth; ind.style.transition = ''; }
+  function bootGate(fn) {
+    if (root.classList.contains('booting')) {
+      document.addEventListener('seclog:boot-done', fn, { once: true });
+    } else {
+      fn();
     }
-    wrap.querySelectorAll('.nav__link').forEach(function (link) {
-      link.addEventListener('mouseenter', function () { move(link); });
-      link.addEventListener('focus', function () { move(link); });   // 键盘 Tab 也跟过去
-      link.addEventListener('blur', function () { move(null); });
-    });
-    wrap.addEventListener('mouseleave', function () { move(null); });
-  })();
+  }
 
   /* ==========================================================
-     THEME
+     THEME —— light / dark，单个圆形按钮，点击切换，快捷键 T
      ========================================================== */
   var themeToggle = document.querySelector('.theme-toggle');
-  var root = document.documentElement;
   var THEMES = ['light', 'dark'];
 
-  /* persist === false：只应用、不写入 localStorage（页面加载时应用的系统偏好
-     不该被当成用户的显式选择存下来） */
+  /* persist === false：只应用、不写入 localStorage。
+     页面加载时应用的"系统偏好"不该被当成用户的显式选择存下来，
+     否则之后系统主题变了，站点也不会再跟着走。 */
   function setTheme(theme, animate, persist) {
     if (animate !== false) {
       document.body.classList.add('theme-anim');
@@ -1179,18 +1395,22 @@ footer {
     if (persist !== false) {
       try { localStorage.setItem('sec-log-theme', theme); } catch (e) {}
     }
+    // 同步移动端地址栏配色
     var meta = document.getElementById('themeColorMeta');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0b09' : '#f5efe2');
     if (themeToggle) {
+      // 按钮不认识当前状态就废了 —— 用 aria-pressed + 动态标签说明"点下去会变成什么"
       var isDark = theme === 'dark';
       themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       themeToggle.setAttribute('aria-label', isDark ? '切换到亮色主题' : '切换到暗色主题');
     }
   }
 
+  /* 切换主题：新主题从按钮处圆形扩散开；不支持 / 关了动效则走原有渐变 */
   function switchTheme() {
     var next = THEMES[(THEMES.indexOf(root.getAttribute('data-theme')) + 1) % THEMES.length];
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (next === undefined) next = 'light';
     if (reduce || !document.startViewTransition) { setTheme(next, !reduce); return; }
 
     var b = themeToggle ? themeToggle.getBoundingClientRect()
@@ -1217,8 +1437,12 @@ footer {
   var initialTheme = 'light';
   try {
     var saved = localStorage.getItem('sec-log-theme');
-    if (saved === 'dark' || saved === 'light') initialTheme = saved;
-    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) initialTheme = 'dark';
+    if (saved === 'dark' || saved === 'light') {
+      initialTheme = saved;
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      // 没存过偏好时跟随系统
+      initialTheme = 'dark';
+    }
   } catch (e) {}
   setTheme(initialTheme, false, false);
 
@@ -1234,6 +1458,8 @@ footer {
     if (sysMq.addEventListener) sysMq.addEventListener('change', onSysChange);
   } catch (e) {}
 
+  /* 键盘快捷键 T：亮 / 暗循环
+     排除组合键（Cmd/Ctrl+T 会开新标签页），并跳过输入场景 */
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var el = e.target;
@@ -1243,26 +1469,236 @@ footer {
     if (e.key === 't' || e.key === 'T') switchTheme();
   });
 
-  /* View Transitions 的 CSS 兜底（避免为此多写一个 <style> 块在 head 里） */
-  (function injectViewTransitionCSS() {
-    var s = document.createElement('style');
-    s.textContent =
-      'html.vt-theme::view-transition-old(root),' +
-      'html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal;}' +
-      'html.vt-theme::view-transition-old(root){z-index:1;}' +
-      'html.vt-theme::view-transition-new(root){z-index:2;}';
-    document.head.appendChild(s);
-  })();
+  /* ==========================================================
+     NAV —— 滚动态、共享指示条、scroll-spy
+     ========================================================== */
+  var nav = document.getElementById('nav');
+
+  var navLinksWrap = document.querySelector('.nav__links');
+  var navIndicator = null;
+  function moveIndicator(link, snap) {
+    if (!navIndicator) return;
+    if (!link) { navIndicator.classList.remove('visible'); return; }
+    /* 指示条是隐藏状态时第一次出现：位置瞬移到目标、只淡入，别从左上角斜着滑过来。
+       窄屏下链接条会横向滚动 —— 指示条按链接自己的位置定（x + y），
+       它和链接在同一个滚动容器里，滚动时不会错位。
+       snap=true：换字体 / 换布局后重新量宽度，直接落位，不让旧宽度"滑"过去。 */
+    var fresh = !navIndicator.classList.contains('visible');
+    if (fresh || snap) navIndicator.style.transition = snap ? 'none' : 'opacity 0.25s ease';
+    navIndicator.style.transform = 'translate(' + link.offsetLeft + 'px,' +
+                                   (link.offsetTop + link.offsetHeight + 1) + 'px)';
+    navIndicator.style.width = link.offsetWidth + 'px';
+    navIndicator.classList.add('visible');
+    if (fresh || snap) { void navIndicator.offsetWidth; navIndicator.style.transition = ''; }
+  }
+
+  if (navLinksWrap) {
+    navIndicator = document.createElement('span');
+    navIndicator.className = 'nav__indicator';
+    navIndicator.setAttribute('aria-hidden', 'true');
+    navLinksWrap.appendChild(navIndicator);
+    navLinksWrap.classList.add('has-indicator');
+    navLinksWrap.querySelectorAll('.nav__link').forEach(function (link) {
+      link.addEventListener('mouseenter', function () { moveIndicator(link); });
+      // 键盘 Tab 到链接时，指示条也跟过去
+      link.addEventListener('focus', function () { moveIndicator(link); });
+      link.addEventListener('blur', function () {
+        moveIndicator(navLinksWrap.querySelector('.nav__link[aria-current="location"]'));
+      });
+    });
+    navLinksWrap.addEventListener('mouseleave', function () {
+      moveIndicator(navLinksWrap.querySelector('.nav__link[aria-current="location"]'));
+    });
+    var navResizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(navResizeTimer);
+      navResizeTimer = setTimeout(function () {
+        moveIndicator(navLinksWrap.querySelector('.nav__link[aria-current="location"]'));
+      }, 120);
+    }, { passive: true });
+    /* 字体到位后再量一次：换字体后链接宽度会变，指示条若还用旧宽度就会"错位抽搐" */
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var cur = navLinksWrap.querySelector('.nav__link[aria-current="location"]');
+        if (cur) moveIndicator(cur, true);
+      });
+    }
+  }
+
+  /* ----------------------------------------------------------
+     scroll-spy：当前所在章节的链接标记 aria-current，指示条同步挪过去。
+     只对"锚点确有对应章节"的页面生效（404 页的链接都指向首页，自然跳过）。
+
+     ⚠️ 这里刻意**不用** IntersectionObserver：
+     点一次导航链接，平滑滚动会把首屏到目标之间每一章都"路过"一遍，观察器
+     每跨一章就回调一次 —— 原来的写法每次都先 clearSpy()（把指示条淡出）
+     再点亮新链接，于是点击后的一秒里下划线会横跨半个导航栏来回闪 3~4 次，
+     看着就是"抽搐"。
+     现在改成两件事：
+       1) 位置驱动：按"章节顶部越过视口 35% 线"判断当前章节，一次只有一个结果；
+       2) 点击钉住：点了锚点后先把指示条直接落到目标链接上并锁定，
+          等滚动停稳再交还给位置判断 —— 中途路过的章节一律不响应。
+     ---------------------------------------------------------- */
+  var spyLinks = {};
+  document.querySelectorAll('.nav__link[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    if (id && document.getElementById(id)) spyLinks[id] = a;
+  });
+  var spyIds = Object.keys(spyLinks);
+  var spyCurrent = null;      // 当前高亮的章节 id
+  var spyPinned = null;       // 点击后钉住的章节 id（滚动停稳 / 用户手动操作后解除）
+  var pinTimer = null;
+  var manualTimer = null;
+
+  function clearSpyLinks() {
+    spyIds.forEach(function (k) { spyLinks[k].removeAttribute('aria-current'); });
+  }
+
+  function setSpy(id) {
+    if (id === spyCurrent) return;          // 没变就别动，避免无谓的过渡重播
+    spyCurrent = id;
+    clearSpyLinks();
+    if (id) {
+      var link = spyLinks[id];
+      link.setAttribute('aria-current', 'location');
+      moveIndicator(link);
+      /* 窄屏：链接条是横向滚动容器，高亮的那一条可能正好在可视区外 —— 轻轻把它带进来 */
+      if (navLinksWrap && navLinksWrap.scrollWidth - navLinksWrap.clientWidth > 4) {
+        var left = link.offsetLeft - 8;
+        var right = link.offsetLeft + link.offsetWidth + 8;
+        if (left < navLinksWrap.scrollLeft) {
+          navLinksWrap.scrollTo({ left: left, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        } else if (right > navLinksWrap.scrollLeft + navLinksWrap.clientWidth) {
+          navLinksWrap.scrollTo({
+            left: right - navLinksWrap.clientWidth,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+          });
+        }
+      }
+    } else {
+      moveIndicator(null);
+    }
+  }
+
+  /* 滚动位置 → 当前章节：取"顶部已越过 35% 线"的最后一个章节 */
+  function spyFromScroll() {
+    if (!spyIds.length) return null;
+    if (window.scrollY < 240) return null;  // 顶部那段还在 hero，不算任何章节
+    var line = window.innerHeight * 0.35;
+    var current = null;
+    for (var i = 0; i < spyIds.length; i++) {
+      var sec = document.getElementById(spyIds[i]);
+      if (sec && sec.getBoundingClientRect().top <= line) current = spyIds[i];
+    }
+    return current;
+  }
+
+  function syncSpy() {
+    if (spyPinned) return;                  // 钉住期间不响应（平滑滚动的过渡状态）
+    setSpy(spyFromScroll());
+  }
+
+  function releasePin() {
+    spyPinned = null;
+    clearTimeout(pinTimer);
+    pinTimer = null;
+    syncSpy();
+  }
+
+  /* 点击任何站内锚点（导航链接 / CTA / 卡片）：立刻钉住目标章节 */
+  if (spyIds.length) {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = (a.getAttribute('href') || '').slice(1);
+      if (!id || !spyLinks[id]) return;
+      spyPinned = id;
+      setSpy(id);
+      /* 兜底：平滑滚动结束（scroll 停止）后由 onScroll 里的 idle 计时解除，
+         这里再给一个硬上限，防止某些浏览器不发 scroll 事件导致一直钉着 */
+      clearTimeout(pinTimer);
+      pinTimer = setTimeout(releasePin, 1400);
+    }, true);
+
+    /* 用户自己滚（滚轮 / 触摸 / 键盘）→ 立刻交还给位置判断 */
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () {
+        if (!spyPinned) return;
+        clearTimeout(manualTimer);
+        manualTimer = setTimeout(releasePin, 120);
+      }, { passive: true });
+    });
+  }
 
   /* ==========================================================
-     SCROLL REVEAL
+     SCROLL CHROME —— 导航底色 + 阅读进度线 + 回到顶部 + 里程碑连接线
+     rAF 合帧，一帧只算一次；各元素不存在就跳过（404 页没有进度条等）。
      ========================================================== */
-  if ('IntersectionObserver' in window) {
+  var progressEl = document.getElementById('progress');
+  var toTopBtn = document.getElementById('toTop');
+  var goalThread = document.querySelector('.goal-list__thread');
+  var scrollTick = false;
+
+  /* 目标里程碑连接线：进度不是"看过几屏"，是"这段 thread 卷走了多少" ——
+     thread 顶部到达视口 78% 高度时开始填，底部到达视口 32% 高度时填满。 */
+  function updateGoalThread() {
+    if (!goalThread) return;
+    var r = goalThread.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var start = vh * 0.78, end = vh * 0.32;
+    var p = (start - r.top) / (r.height + (start - end));
+    goalThread.style.setProperty('--fill', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+
+  function onScroll() {
+    scrollTick = false;
+    var y = window.scrollY;
+    if (nav) {
+      if (y > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+    if (progressEl) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0).toFixed(4) + ')';
+    }
+    updateGoalThread();
+    if (toTopBtn) toTopBtn.classList.toggle('visible', y > window.innerHeight * 0.9);
+
+    /* 滚动过程：钉住期间只是"续命"，不更新高亮；停稳 140ms 后解除钉住，
+       再用最终位置重新判定一次 —— 一次点击最多只产生一次指示条移动。 */
+    if (spyPinned) {
+      clearTimeout(pinTimer);
+      pinTimer = setTimeout(releasePin, 140);
+    } else {
+      syncSpy();
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!scrollTick) { scrollTick = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  if (toTopBtn) {
+    toTopBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ==========================================================
+     REVEAL —— 进入视口才入场
+     注意：加载动画上演时，这段要等它演完再启动 —— 否则 .reveal 的入场会在
+     不透明遮罩背后空放一遍，等遮罩淡出时你只看到"已经在那儿"的静态页面。
+     ========================================================== */
+  function startReveals() {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+        // 方向卡片 / 右侧便签：入场放完后换成跟手的快速过渡（否则 3D 倾斜会拖着 0.9s 的尾巴）
+        if (entry.target.classList.contains('dir-card') ||
+            entry.target.classList.contains('hero__note')) {
+          (function (el) { setTimeout(function () { el.classList.add('settled'); }, 1200); })(entry.target);
         }
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
@@ -1270,19 +1706,18 @@ footer {
     document.querySelectorAll('.reveal').forEach(function (el) {
       revealObserver.observe(el);
     });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      el.classList.add('visible');
-    });
   }
+  if ('IntersectionObserver' in window) bootGate(startReveals);
+  else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
 
   /* ==========================================================
-     FOOTER TYPING
+     FOOTER TYPING —— 页脚那句 echo，滚到才打
      ========================================================== */
   (function initFooterTyping() {
     var typingEl = document.getElementById('footer-typing');
     var cursorEl = document.getElementById('footer-cursor');
-    if (!typingEl || !cursorEl) return;
+    var footer = document.querySelector('footer');
+    if (!typingEl || !cursorEl || !footer) return;
 
     var text = 'echo "from packets to protocols, from systems to security."';
     var index = 0;
@@ -1303,7 +1738,7 @@ footer {
     function startTyping() {
       if (started || isComplete) return;
       started = true;
-      if (prefersReducedMotion) {   // 关了动效：直接显示整句
+      if (prefersReducedMotion) {   // 关了动效就直接显示整句，不逐字敲
         typingEl.textContent = text;
         index = text.length;
         isComplete = true;
@@ -1314,27 +1749,72 @@ footer {
       setTimeout(typeChar, 320);
     }
 
-    var footer = document.querySelector('footer');
-    if (!footer) return;
-
     if ('IntersectionObserver' in window) {
       var footerObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting && !isComplete) startTyping();
         });
       }, { threshold: 0.15 });
-      footerObserver.observe(footer);
+      bootGate(function () { footerObserver.observe(footer); });
     }
 
-    if (footer.getBoundingClientRect().top < window.innerHeight) {
-      setTimeout(startTyping, 700);
-    }
-    window.addEventListener('load', function () {
-      if (!isComplete && footer.getBoundingClientRect().top < window.innerHeight) {
-        setTimeout(startTyping, 800);
-      }
+    // 页脚本来就在首屏里（矮视口 / 极长页面）时也要打起来
+    bootGate(function () {
+      if (footer.getBoundingClientRect().top < window.innerHeight) setTimeout(startTyping, 700);
+      window.addEventListener('load', function () {
+        if (!isComplete && footer.getBoundingClientRect().top < window.innerHeight) {
+          setTimeout(startTyping, 800);
+        }
+      });
     });
   })();
+
+  /* ==========================================================
+     BUTTON RIPPLE（点击波纹）
+     ========================================================== */
+  document.querySelectorAll('.button').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      if (prefersReducedMotion) return;   // 关掉了动效就别再往 DOM 里塞/拆节点
+      var rect = this.getBoundingClientRect();
+      var ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      var size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      this.appendChild(ripple);
+      setTimeout(function () { ripple.remove(); }, 700);
+    });
+  });
+
+  /* ==========================================================
+     本地预览便利：file:// 下把站内绝对路径改写成同级文件
+     ========================================================== */
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      a.setAttribute('href', h === '/' ? 'index.html' : h.replace(/^\//, 'index.html'));
+    });
+  }
+
+  /* 给页面脚本留一个稳定的入口（页面脚本里都会做存在性兜底） */
+  window.SecLog = {
+    prefersReducedMotion: prefersReducedMotion,
+    bootGate: bootGate,
+    setTheme: setTheme,
+    switchTheme: switchTheme
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 脚本接手：之后 CSS 才会把 traceroute 的行置为"未打印"初态
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('motion-ready');
 
   /* ==========================================================
      PIXEL REVEAL（参照 freedom.gov）
@@ -1581,39 +2061,11 @@ footer {
   })();
 
   /* ==========================================================
-     BUTTON RIPPLE
-     ========================================================== */
-  document.querySelectorAll('.button').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      if (prefersReducedMotion) return;
-      var rect = this.getBoundingClientRect();
-      var ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      var size = Math.max(rect.width, rect.height);
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-      this.appendChild(ripple);
-      setTimeout(function () { ripple.remove(); }, 700);
-    });
-  });
-
-  /* ==========================================================
-     本地预览便利：file:// 下把站内绝对路径改写成同级文件
-     ========================================================== */
-  if (location.protocol === 'file:') {
-    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
-      var h = a.getAttribute('href');
-      a.setAttribute('href', h === '/' ? 'index.html' : h.replace(/^\//, 'index.html'));
-    });
-  }
-
-  /* ==========================================================
      LOG
      ========================================================== */
   console.log('%c404', 'color:#c2410c;font-weight:700;font-size:14px;');
   console.log('⌨️  按 T 键切换主题（亮 / 暗）');
-  console.log('🧭 这个地址没有回应 —— 但首页是通的。');
+  console.log('🧭 404 是服务器返回的响应：主机是通的，只是这个路径上没有页面。');
   console.log('📺 把鼠标压在那个 404 上，故障会更严重一点。');
 
 })();
