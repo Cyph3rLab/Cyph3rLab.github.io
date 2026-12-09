@@ -1668,6 +1668,8 @@ html.motion-ready .about-prose:not(.visible) .about-prose__item {
 .about-prose.visible .about-prose__item:nth-child(3) { transition-delay: 0.14s; }
 .about-prose.visible .about-prose__item:nth-child(4) { transition-delay: 0.22s; }
 .about-prose.visible .about-prose__item:nth-child(5) { transition-delay: 0.30s; }
+.about-prose.visible .about-prose__item:nth-child(6) { transition-delay: 0.36s; }
+.about-prose.visible .about-prose__item:nth-child(7) { transition-delay: 0.42s; }
 
 /* ------------------------------------------------------------
    打磨：「.reveal 吃掉自带 transition」一类问题的统一修复
@@ -2655,6 +2657,44 @@ html.motion-ready .finale:not(.in) .finale__cap { opacity: 0; transform: transla
             <span class="tag">AD 域安全</span>
             <span class="tag">Windows 安全</span>
             <span class="tag">Linux 内核</span>
+          </div>
+        </div>
+
+        <div class="repo-card about-prose__item">
+          <div class="repo-card__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+            <div>
+              <a href="https://github.com/Cyph3rLab/vps-harden" target="_blank" rel="noopener" class="repo-card__name">
+                vps-harden
+              </a>
+              <p class="repo-card__desc">Debian / Ubuntu VPS 一键安全加固脚本，带防锁死自动回滚</p>
+            </div>
+          </div>
+          <div class="repo-card__tags">
+            <span class="tag">SSH 加固</span>
+            <span class="tag">ufw</span>
+            <span class="tag">fail2ban</span>
+            <span class="tag">auditd</span>
+            <span class="tag">漂移检测</span>
+            <span class="tag">事件研判</span>
+          </div>
+        </div>
+
+        <div class="repo-card about-prose__item">
+          <div class="repo-card__head">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+            <div>
+              <a href="https://github.com/Cyph3rLab/wrt-block" target="_blank" rel="noopener" class="repo-card__name">
+                wrt-block
+              </a>
+              <p class="repo-card__desc">OpenWrt / iStoreOS 一键拉黑设备，穿透透明代理</p>
+            </div>
+          </div>
+          <div class="repo-card__tags">
+            <span class="tag">OpenWrt</span>
+            <span class="tag">nftables</span>
+            <span class="tag">MAC 过滤</span>
+            <span class="tag">POSIX sh</span>
           </div>
         </div>
 
